@@ -520,7 +520,10 @@ export const RIVET_BASE_CSS = /* css */ `
 }
 [data-dw-view=success] .items-center { align-items: var(--dw-success-items, center) !important; }
 
+/* Reduced motion: switch off only the transitions this sheet adds. A blanket
+   "* { transition/animation-duration: 0.01ms }" stopped Rivet's dial-code menu
+   from opening on some layouts (and froze its loading spinner). */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  [data-dw=box], [data-dw=submit], [data-dw=fineprint] a { transition: none !important; }
 }
 `;
