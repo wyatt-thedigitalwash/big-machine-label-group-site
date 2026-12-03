@@ -45,6 +45,18 @@ const blocks: Block[] = [
       "  If you do not agree to these Policies, you may not access or otherwise use the Site.",
     ],
   },
+  {
+    type: "p",
+    id: "tracking-consent",
+    runs: [
+      { t: "CONSENT TO TRACKING TECHNOLOGIES AND THIRD-PARTY DATA COLLECTION.", b: true },
+      " You understand and expressly consent that the Site uses pixels, tags, cookies, software development kits, and similar tracking technologies provided by third parties, including Meta Platforms, Inc. (the Meta Pixel), Google LLC, TikTok, Bandsintown, and other analytics and advertising partners (collectively, “Tracking Technologies”). When you load, view, or interact with any page of the Site, your browser may immediately and at the same time send information about your visit both to us and directly to those third parties. This information may include the full URL and title of each page you view, the content you view, search, or click, button clicks, form-field events, referrer information, your IP address, device and browser information, cookie and advertising identifiers, and, if you are logged into a third-party account (such as Facebook or Instagram), identifiers that allow that third party to link your Site activity to that account. Those third parties may use this information for analytics, measurement, and targeted advertising, and for their own purposes under their own privacy policies. By clicking “Enter” (or a similar option), you agree to be bound by these Terms and Conditions and the other Policies, and you consent, on behalf of yourself as a party to your communications with the Site, to our use of Tracking Technologies and to the recording, interception, collection, and disclosure of those communications and information by us and these third parties as described in this paragraph, in our ",
+      { t: "Privacy Policy", href: "/legal/privacy", b: true },
+      ", and in our ",
+      { t: "Cookies Policy", href: "/legal/privacy#cookies-policy", b: true },
+      ", including for purposes of the Electronic Communications Privacy Act, 18 U.S.C. § 2510 et seq., the California Invasion of Privacy Act, Cal. Penal Code § 630 et seq., and any similar federal or state law. You acknowledge that such information is provided voluntarily in exchange for access to the Site, that it is not taken by false pretense, and that you may withdraw your consent on a prospective basis at any time by using any cookie consent tool made available on the Site, changing your browser or third-party account settings, or stopping your use of the Site. If you do not click “Enter” and agree to these Terms and Conditions and the other Policies, you will not be permitted to enter or use the Site.",
+    ],
+  },
 
   { type: "h3", text: "1. Proprietary Rights." },
   {
