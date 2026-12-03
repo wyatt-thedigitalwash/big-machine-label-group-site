@@ -55,6 +55,10 @@ export default function SubscribeBar() {
             country: "Country",
           }}
           requiredMark="*"
+          // The fine print saved in Rivet links the retired /privacy page.
+          linkFixes={{
+            "https://www.bigmachinerecords.com/privacy": "https://www.bigmachinerecords.com/legal/privacy",
+          }}
           onViewChange={setView}
           loadingClassName="min-h-[520px] md:min-h-[330px]"
         />

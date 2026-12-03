@@ -43,6 +43,11 @@ export interface RivetSignupOptions {
   placeholders?: Partial<Record<RivetField, string>>;
   /** Appended to the placeholder of a required field (Rivet marks them with "*"). */
   requiredMark?: string;
+  /**
+   * Exact fine-print link URLs to replace, e.g. a policy URL saved in the Rivet
+   * dashboard that has since moved. Only the href changes, never the wording.
+   */
+  linkFixes?: Record<string, string>;
 }
 
 interface Props extends RivetSignupOptions {
@@ -66,6 +71,7 @@ export default function RivetSignup({
   header = "hidden",
   placeholders,
   requiredMark = "*",
+  linkFixes,
   onViewChange,
   className = "",
   loadingClassName = "min-h-[420px]",
@@ -73,8 +79,8 @@ export default function RivetSignup({
 }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<RivetView>("loading");
-  const opts = useRef({ labels, header, placeholders, requiredMark });
-  opts.current = { labels, header, placeholders, requiredMark };
+  const opts = useRef({ labels, header, placeholders, requiredMark, linkFixes });
+  opts.current = { labels, header, placeholders, requiredMark, linkFixes };
   const viewCb = useRef(onViewChange);
   viewCb.current = onViewChange;
 

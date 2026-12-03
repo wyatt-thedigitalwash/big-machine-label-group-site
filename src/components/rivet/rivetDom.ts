@@ -172,6 +172,12 @@ export function decorate(root: ShadowRoot, o: Required<Pick<RivetSignupOptions, 
           set(child, "data-dw", "empty");
         } else if (child.classList.contains("text-center")) {
           set(child, "data-dw", "fineprint");
+          if (o.linkFixes) {
+            child.querySelectorAll("a[href]").forEach((a) => {
+              const to = o.linkFixes?.[a.getAttribute("href") ?? ""];
+              if (to) set(a, "href", to);
+            });
+          }
         }
       }
     }
