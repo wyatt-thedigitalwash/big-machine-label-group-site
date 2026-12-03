@@ -14,6 +14,14 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      // Retired standalone privacy page (May 26, 2026 policy) -> current policy.
+      // The Rivet signup fine print still links /privacy, so this must stay.
+      { source: "/privacy", destination: "/legal/privacy", permanent: true },
+      { source: "/privacy/", destination: "/legal/privacy", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
