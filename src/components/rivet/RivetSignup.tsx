@@ -48,6 +48,8 @@ export interface RivetSignupOptions {
    * dashboard that has since moved. Only the href changes, never the wording.
    */
   linkFixes?: Record<string, string>;
+  /** Focus the first field once the form renders (e.g. inside a dialog). */
+  autoFocus?: boolean;
 }
 
 interface Props extends RivetSignupOptions {
@@ -72,6 +74,7 @@ export default function RivetSignup({
   placeholders,
   requiredMark = "*",
   linkFixes,
+  autoFocus = false,
   onViewChange,
   className = "",
   loadingClassName = "min-h-[420px]",
@@ -79,8 +82,8 @@ export default function RivetSignup({
 }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<RivetView>("loading");
-  const opts = useRef({ labels, header, placeholders, requiredMark, linkFixes });
-  opts.current = { labels, header, placeholders, requiredMark, linkFixes };
+  const opts = useRef({ labels, header, placeholders, requiredMark, linkFixes, autoFocus });
+  opts.current = { labels, header, placeholders, requiredMark, linkFixes, autoFocus };
   const viewCb = useRef(onViewChange);
   viewCb.current = onViewChange;
 
@@ -97,9 +100,14 @@ export default function RivetSignup({
     const watch = (root: ShadowRoot) => {
       if (root.host.hasAttribute("data-dw-watched")) return;
       root.host.setAttribute("data-dw-watched", "");
+      let focused = false;
       const run = () => {
         const v = decorate(root, opts.current);
         if (v) setView(v);
+        if (v === "form" && opts.current.autoFocus && !focused) {
+          focused = true;
+          root.querySelector<HTMLInputElement>("[data-dw=input]")?.focus();
+        }
       };
       const mo = new MutationObserver(run);
       mo.observe(root, { childList: true, subtree: true, characterData: true });
