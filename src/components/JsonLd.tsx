@@ -15,10 +15,10 @@ export function OrganizationJsonLd() {
       addressCountry: "US",
     },
     sameAs: [
-      "https://www.instagram.com/bigmachinerecords/",
+      "https://www.instagram.com/bigmachine/",
       "https://www.facebook.com/BigMachineRecords/",
-      "https://www.youtube.com/@BigMachineRecords",
-      "https://www.tiktok.com/@bigmachinerecords",
+      "https://www.youtube.com/@BigMachine",
+      "https://www.tiktok.com/@bigmachine",
     ],
   };
 
