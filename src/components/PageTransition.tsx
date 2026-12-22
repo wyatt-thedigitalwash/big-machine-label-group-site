@@ -65,6 +65,8 @@ export default function PageTransition({
       // Skip external links, hash links, new tab links
       if (href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
       if (anchor.target === "_blank") return;
+      // Links that handle their own click (the cart button opens a drawer)
+      if (anchor.hasAttribute("data-no-transition")) return;
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
 
       // Skip hash-only links on same page

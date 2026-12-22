@@ -56,6 +56,7 @@ Hot rod with flames. SVG or PNG stored in /public. Wordmark used in footer.
 - [ ] /about -- Label story
 - [ ] /sync -- Sync and licensing
 - [ ] /contact -- Contact and inquiries
+- [ ] /shop, /shop/[handle], /cart -- Store (Shopify, Big Machine store). Checkout is on Shopify.
 
 ## Artist Roster Slugs
 - riley-green
@@ -79,6 +80,14 @@ Near-full-width. One red horizontal rule at top. Wordmark left. Copyright center
 
 ## Show Dates
 Artist show dates pull from Bandsintown API on individual artist pages.
+
+## Store
+- One Shopify store: bigmachinestore.myshopify.com, read on the server through the Storefront API.
+- Artists, collection handles, shipping notes and their end dates: src/lib/site.ts. A new artist is one entry in SHOP_ARTISTS.
+- Shop sections also show on the homepage and on the pages of artists with products.
+- Products come from each artist's collection. Store edits show within about 5 minutes.
+- A pre-order is any product whose Shopify title starts with "PRE-ORDER". Its ship date is set in src/lib/site.ts.
+- No Shopify analytics or pixels. The cart sets two cookies: bmr_cart and bmr_cart_count.
 
 ## CTAs
 - Primary: (pending -- determined per page context)

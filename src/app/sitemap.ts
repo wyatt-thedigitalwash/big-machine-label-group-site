@@ -1,8 +1,11 @@
 import { MetadataRoute } from "next";
 import { artists } from "@/lib/data/artists";
 import { articles } from "@/lib/data/news";
+import { listProducts } from "@/lib/store";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 300;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://bigmachinerecords.com";
   const now = new Date();
 
@@ -10,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: baseUrl, changeFrequency: "weekly", priority: 1.0 },
     { url: `${baseUrl}/about`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/artists`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/shop`, changeFrequency: "daily", priority: 0.8 },
     { url: `${baseUrl}/news`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/videos`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${baseUrl}/tour`, changeFrequency: "daily", priority: 0.8 },
@@ -32,7 +36,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticPages, ...artistPages, ...newsPages].map((page) => ({
+  const productPages: MetadataRoute.Sitemap = (await listProducts()).map((p) => ({
+    url: `${baseUrl}/shop/${p.handle}`,
+    changeFrequency: "daily" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticPages, ...artistPages, ...newsPages, ...productPages].map((page) => ({
     ...page,
     lastModified: now,
   }));

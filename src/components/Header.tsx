@@ -7,10 +7,12 @@ import Link from "next/link";
 import { artists } from "@/lib/data/artists";
 import { labelSocials } from "@/lib/data/social";
 import SocialIcon from "@/components/SocialIcon";
+import CartButton from "@/components/shop/CartButton";
 
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Roster", href: "/artists" },
+  { label: "Shop", href: "/shop" },
   { label: "About", href: "/about" },
   { label: "News", href: "/news" },
   { label: "Videos", href: "/videos" },
@@ -130,17 +132,20 @@ export default function Header() {
               priority
             />
           </Link>
-          <button
-            ref={openButtonRef}
-            onClick={() => setNavOpen(true)}
-            aria-label="Open navigation"
-            aria-expanded={navOpen}
-            className="relative flex flex-col justify-center items-center gap-[6px] w-11 h-11 bg-transparent border-none cursor-pointer z-50"
-          >
-            <span className="block w-6 h-[2px] bg-white" aria-hidden="true" />
-            <span className="block w-6 h-[2px] bg-white" aria-hidden="true" />
-            <span className="block w-6 h-[2px] bg-white" aria-hidden="true" />
-          </button>
+          <div className="flex items-center gap-2 md:gap-4">
+            <CartButton />
+            <button
+              ref={openButtonRef}
+              onClick={() => setNavOpen(true)}
+              aria-label="Open navigation"
+              aria-expanded={navOpen}
+              className="relative flex flex-col justify-center items-center gap-[6px] w-11 h-11 bg-transparent border-none cursor-pointer z-50"
+            >
+              <span className="block w-6 h-[2px] bg-white" aria-hidden="true" />
+              <span className="block w-6 h-[2px] bg-white" aria-hidden="true" />
+              <span className="block w-6 h-[2px] bg-white" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </header>
 

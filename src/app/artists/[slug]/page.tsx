@@ -9,8 +9,12 @@ import ArtistStreamingSocial from "@/components/ArtistStreamingSocial";
 import ArtistTourDates from "@/components/ArtistTourDates";
 import ArtistWatchSection from "@/components/ArtistWatchSection";
 import ArticleRow from "@/components/ArticleRow";
+import ShopTeaserSection from "@/components/shop/ShopTeaserSection";
 import SectionHeader from "@/components/SectionHeader";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
+
+// Keeps the Shop section in step with the store, like /shop.
+export const revalidate = 300;
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -107,6 +111,9 @@ export default async function ArtistPage({ params }: PageProps) {
 
       {/* STREAMING + SOCIAL */}
       <ArtistStreamingSocial artist={artist} />
+
+      {/* SHOP -- only for artists with products in the store */}
+      <ShopTeaserSection artistSlug={artist.slug} />
 
       {/* BIO */}
       {artist.bio && (

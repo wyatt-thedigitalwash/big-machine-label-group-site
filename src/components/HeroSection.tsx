@@ -3,6 +3,7 @@ import Link from "next/link";
 
 const desktopLinks = [
   { label: "ROSTER", href: "/artists" },
+  { label: "SHOP", href: "/shop" },
   { label: "ABOUT", href: "/about" },
   { label: "NEWS", href: "/news" },
   { label: "VIDEOS", href: "/videos" },
@@ -13,6 +14,7 @@ const desktopLinks = [
 
 const mobileRow1 = [
   { label: "ROSTER", href: "/artists" },
+  { label: "SHOP", href: "/shop" },
   { label: "NEWS", href: "/news" },
   { label: "VIDEOS", href: "/videos" },
 ];

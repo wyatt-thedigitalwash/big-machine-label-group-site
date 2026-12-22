@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bebas_Neue, Syne } from "next/font/google";
 import "./globals.css";
+import "./shop.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
@@ -10,6 +11,10 @@ import AnchorScroll from "@/components/shared/AnchorScroll";
 import CookieConsent from "@/components/consent/CookieConsent";
 import TermsGate from "@/components/consent/TermsGate";
 import HideOnGiveaways from "@/components/shared/HideOnGiveaways";
+import CartProvider from "@/components/shop/CartProvider";
+import CartDrawer from "@/components/shop/CartDrawer";
+import { CART_COUNT_COOKIE, SITE } from "@/lib/site";
+import { getPolicies } from "@/lib/store";
 
 const bebasNeue = Bebas_Neue({
   variable: "--font-display",
@@ -63,11 +68,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Store policy links for the cart drawer. Cached; null if Shopify is down.
+  const policies = await getPolicies();
+
   return (
     <html
       lang="en"
@@ -79,10 +87,15 @@ export default function RootLayout({
           Skip to main content
         </a>
         <AnchorScroll />
-        <Header />
-        <PageTransition>
-          <main id="main-content" className="flex-1">{children}</main>
-        </PageTransition>
+        <CartProvider countCookie={CART_COUNT_COOKIE}>
+          <Header />
+          <PageTransition>
+            <main id="main-content" className="flex-1">{children}</main>
+          </PageTransition>
+          <HideOnGiveaways>
+            <CartDrawer policies={policies} maxQuantity={SITE.shop.maxQuantityPerLine} />
+          </HideOnGiveaways>
+        </CartProvider>
         <SubscribeBar />
         <HideOnGiveaways>
           <Footer />

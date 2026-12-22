@@ -17,6 +17,7 @@ const legalLinks = [
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Roster", href: "/artists" },
+  { label: "Shop", href: "/shop" },
   { label: "About", href: "/about" },
   { label: "News", href: "/news" },
   { label: "Videos", href: "/videos" },
@@ -170,7 +171,7 @@ export default function Footer() {
 
       {/* Logos */}
       <div
-        className="flex items-center justify-center gap-10 md:gap-16 px-8 py-10 md:px-20"
+        className="flex items-center justify-center gap-4 md:gap-16 px-8 py-10 md:px-20"
         style={{ borderTop: "1px solid #111111" }}
       >
         <Image
@@ -178,21 +179,21 @@ export default function Footer() {
           alt="Big Machine Records"
           width={120}
           height={60}
-          className="object-contain"
+          className="object-contain w-1/4 max-w-[120px] h-auto"
         />
         <Image
           src="/logos/NashvilleHarbour_Logo.png"
           alt="Nashville Harbour Records"
           width={120}
           height={60}
-          className="object-contain"
+          className="object-contain w-1/4 max-w-[120px] h-auto"
         />
         <Image
           src="/logos/BEG_Logo.png"
           alt="Borchetta Entertainment Group"
           width={120}
           height={60}
-          className="object-contain"
+          className="object-contain w-1/4 max-w-[120px] h-auto"
         />
       </div>
 
